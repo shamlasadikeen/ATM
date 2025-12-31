@@ -1,0 +1,358 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #2c3e50, #1a2530);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+#atmmac {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* ATM Outer Shell */
+#outer {
+    background: linear-gradient(to bottom, #3a4a5f, #2c3b4e);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+#outer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: linear-gradient(to right, #3498db, #2ecc71, #e74c3c, #f39c12);
+    border-radius: 20px 20px 0 0;
+}
+
+/* Camera and Components */
+#camera {
+    position: relative;
+    width: 80px;
+    height: 40px;
+    background: #1a1a1a;
+    border-radius: 20px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#lens {
+    width: 25px;
+    height: 25px;
+    background: radial-gradient(circle, #0c0c0c, #2e86c1);
+    border-radius: 50%;
+    border: 2px solid #444;
+}
+
+#light {
+    position: absolute;
+    right: 10px;
+    width: 10px;
+    height: 10px;
+    background: #e74c3c;
+    border-radius: 50%;
+}
+
+#com {
+    display: flex;
+    justify-content: space-between;
+    margin: 25px 0;
+    padding: 0 10px;
+}
+
+#com button {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: linear-gradient(to bottom, #34495e, #2c3e50);
+    border: 2px solid #1abc9c;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+#com button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+#com button::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    border-radius: 50%;
+    background: rgba(26, 188, 156, 0.2);
+}
+
+#com1 {
+    text-align: center;
+    font-size: 28px;
+    color: #ecf0f1;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    margin-top: 10px;
+}
+
+/* Screen Styling */
+.screen {
+    background: linear-gradient(135deg, #1e2a38, #0f1721);
+    border-radius: 15px;
+    padding: 25px;
+    margin: 20px 0;
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.6);
+    border: 3px solid #1abc9c;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Loading Animation */
+#loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#inf {
+    font-size: 22px;
+    margin-bottom: 30px;
+    color: #ecf0f1;
+}
+
+#round1, #round2, #round3 {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin: 0 10px;
+    display: inline-block;
+    animation: bounce 1.5s infinite ease-in-out;
+}
+
+#round1 {
+    background: #3498db;
+    animation-delay: -0.32s;
+}
+
+#round2 {
+    background: #e74c3c;
+    animation-delay: -0.16s;
+}
+
+#round3 {
+    background: #2ecc71;
+}
+
+@keyframes bounce {
+    0%, 80%, 100% { transform: scale(0.8); }
+    40% { transform: scale(1.2); }
+}
+
+#card {
+    margin-top: 30px;
+    font-size: 18px;
+    color: #bdc3c7;
+}
+
+/* Form Elements */
+.text {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #ecf0f1;
+    text-align: center;
+}
+
+.pass2 {
+    width: 100%;
+    max-width: 300px;
+    padding: 15px;
+    margin: 15px auto;
+    border: 2px solid #3498db;
+    border-radius: 8px;
+    background: rgba(52, 73, 94, 0.6);
+    color: #ecf0f1;
+    font-size: 18px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.pass2:focus {
+    outline: none;
+    border-color: #1abc9c;
+    box-shadow: 0 0 10px rgba(26, 188, 156, 0.5);
+}
+
+/* Buttons */
+button {
+    background: linear-gradient(to bottom, #3498db, #2980b9);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+button:hover {
+    background: linear-gradient(to bottom, #2980b9, #3498db);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+}
+
+.button {
+    display: block;
+    width: 80%;
+    max-width: 250px;
+    margin: 12px auto;
+    background: linear-gradient(to bottom, #2c3e50, #34495e);
+}
+
+.button:hover {
+    background: linear-gradient(to bottom, #34495e, #2c3e50);
+}
+
+#submit_account, #submit_password, #submit_deposit, 
+#submit_withdraw, #submit_change_pin {
+    background: linear-gradient(to bottom, #2ecc71, #27ae60);
+}
+
+#submit_account:hover, #submit_password:hover, #submit_deposit:hover, 
+#submit_withdraw:hover, #submit_change_pin:hover {
+    background: linear-gradient(to bottom, #27ae60, #2ecc71);
+}
+
+/* Transaction Section */
+.transaction {
+    font-size: 22px;
+    text-align: center;
+    margin: 20px 0;
+    color: #ecf0f1;
+}
+
+/* Messages */
+.hidden {
+    display: none !important;
+}
+
+.visible {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#account_error, #password_error, #deposit_message, 
+#withdraw_message, #change_pin_message {
+    color: #e74c3c;
+    font-size: 16px;
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 5px;
+    background: rgba(231, 76, 60, 0.1);
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+}
+
+/* Thank You Page */
+#thankYouPage {
+    text-align: center;
+}
+
+#thankYouPage h2 {
+    color: #2ecc71;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+#thankYouPage p {
+    font-size: 20px;
+    margin: 10px 0;
+}
+
+#remaining_balance {
+    color: #3498db;
+    font-weight: bold;
+    font-size: 22px;
+    margin-top: 20px;
+}
+
+/* Balance and Account Info */
+#balance_info, #account_details_info {
+    font-size: 20px;
+    line-height: 1.6;
+    text-align: center;
+    padding: 20px;
+    background: rgba(52, 152, 219, 0.1);
+    border-radius: 10px;
+    margin: 20px 0;
+    width: 100%;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    #outer {
+        padding: 15px;
+    }
+    
+    .screen {
+        padding: 15px;
+        min-height: 350px;
+    }
+    
+    .text {
+        font-size: 20px;
+    }
+    
+    .button {
+        width: 90%;
+        padding: 10px;
+    }
+    
+    #com button {
+        width: 35px;
+        height: 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    #com {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    .pass2 {
+        width: 90%;
+    }
+}
